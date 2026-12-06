@@ -7,7 +7,7 @@ variable "project" {
 variable "env" {
   description = "The environment name"
   type        = string
-  
+
   validation {
     condition     = contains(["dev", "prod"], var.env)
     error_message = "The environment must be either 'dev' or 'prod'."

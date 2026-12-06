@@ -5,8 +5,8 @@ variable "project" {
 
 variable "env" {
 
-    type = string
-  
+  type = string
+
 }
 
 variable "bucket_arn" {

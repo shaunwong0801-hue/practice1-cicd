@@ -3,7 +3,7 @@ resource "aws_security_group" "lambda_sg" {
   description = "Lambda: no inbound, HTTPS out to S3 only"
   vpc_id      = var.vpc_id
 
- egress {
+  egress {
     description     = "HTTPS to S3 through the gateway endpoint"
     from_port       = 443
     to_port         = 443
@@ -13,7 +13,7 @@ resource "aws_security_group" "lambda_sg" {
 
   }
 
- tags = {
+  tags = {
     Name = "${var.project}-${var.env}-lambda-sg"
   }
 
