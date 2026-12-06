@@ -15,7 +15,7 @@ on:
         options: [dev, prod]
         required: true
 
-  permissions:
+permissions:
   contents: read
 
   # Only one Terraform run at a time; later runs wait in a queue
