@@ -3,8 +3,8 @@ provider "aws" {
 
   default_tags {
     tags = {
-      Project = var.project
-      Env = var.env
+      Project   = var.project
+      Env       = var.env
       ManagedBy = "terraform"
     }
   }
@@ -15,10 +15,10 @@ locals {
 }
 
 module "vpc" {
-    env          = var.env
+  env    = var.env
   source = "../../modules/vpc"
 
-  project      = var.project 
+  project      = var.project
   vpc_cidr     = var.vpc_cidr
   subnet_cidrs = var.subnet_cidrs
   azs          = local.azs
@@ -37,7 +37,7 @@ module "s3" {
   env     = var.env
   source  = "../../modules/s3"
   project = var.project
-  
+
 }
 
 module "lambda" {

@@ -8,7 +8,7 @@ output "vpc_id" {
 output "subnet_ids" {
   value       = aws_subnet.private[*].id
   description = "The IDs of the private subnets"
-  
+
 }
 
 output "s3_prefix_list_id" {

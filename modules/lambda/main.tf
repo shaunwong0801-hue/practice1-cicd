@@ -4,9 +4,9 @@ locals {
 
 data "archive_file" "app" {
 
-type = "zip"
-source_dir = var.source_dir
-output_path = "${path.module}/build/eliza-cicd-dev.zip"
+  type        = "zip"
+  source_dir  = var.source_dir
+  output_path = "${path.module}/build/eliza-cicd-dev.zip"
 
 }
 
@@ -43,9 +43,9 @@ resource "aws_iam_role_policy" "read_photo" {
           "s3:GetObject",
           "s3:ListBucket"
         ]
-        Effect   = "Allow"
+        Effect = "Allow"
         Resource = [
-        
+
           "${var.bucket_arn}/*"
         ]
       }
@@ -59,33 +59,33 @@ resource "aws_cloudwatch_log_group" "lambda_log_group" {
 }
 
 resource "aws_lambda_function" "app" {
-    function_name = local.name
-    role = aws_iam_role.lambda_role.arn
-  runtime = "python3.12"
-  handler = "app.handler"
+  function_name    = local.name
+  role             = aws_iam_role.lambda_role.arn
+  runtime          = "python3.12"
+  handler          = "app.handler"
   source_code_hash = data.archive_file.app.output_base64sha256
-  filename = data.archive_file.app.output_path
-  memory_size = 128
-    timeout = 10
+  filename         = data.archive_file.app.output_path
+  memory_size      = 128
+  timeout          = 10
 
 
-    environment {
-        variables = {
-            BUCKET = var.bucket_name
-            PHOTO_KEY   = var.photo_key
-            ENV_NAME     = var.env
-        }
+  environment {
+    variables = {
+      BUCKET    = var.bucket_name
+      PHOTO_KEY = var.photo_key
+      ENV_NAME  = var.env
     }
+  }
 
-    vpc_config {
-        subnet_ids         = var.subnet_ids
-        security_group_ids = var.security_group_ids
-    }
+  vpc_config {
+    subnet_ids         = var.subnet_ids
+    security_group_ids = var.security_group_ids
+  }
 
-    depends_on = [
-        aws_iam_role_policy_attachment.lambda_policy_attachment,
-        aws_cloudwatch_log_group.lambda_log_group
-    ]
+  depends_on = [
+    aws_iam_role_policy_attachment.lambda_policy_attachment,
+    aws_cloudwatch_log_group.lambda_log_group
+  ]
 }
 
 resource "aws_lambda_function_url" "app" {
